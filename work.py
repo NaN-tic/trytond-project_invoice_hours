@@ -85,7 +85,7 @@ class Work(metaclass=PoolMeta):
             line.work, Sum(line.duration),
             group_by=line.work)
         for upto, tworks in upto2tworks.items():
-            for sub_ids in grouped_slice(tworks):
+            for sub_ids in grouped_slice(tworks, count=1000):
                 query.where = (reduce_ids(line.work, sub_ids)
                     & (line.invoice_line == Null))
                 if upto:
